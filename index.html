@@ -3,66 +3,110 @@ layout: base
 ---
 <header class="hero">
     <img src="/assets/images/logo.svg" alt="Make Minnesota logo" class="hero-logo">
-    <h1>Make Minnesota</h1>
-    <p>Find your shop. Learn a craft. Build something real.</p>
+    <h1>Make <span class="accent">Minnesota</span></h1>
+    <p class="tagline">Find your shop. Learn a craft. Build something real.</p>
+    <span class="count-badge"><span aria-hidden="true">🌲</span> {{ site.data.makers | size }} places to make things across Minnesota</span>
 </header>
 
-<nav class="filter-bar">
-    <button class="filter-btn active" data-filter="all">All</button>
-    <button class="filter-btn" data-filter="makerspace">Makerspaces</button>
-    <button class="filter-btn" data-filter="education">Education</button>
-    <button class="filter-btn" data-filter="program">Programs</button>
-    <button class="filter-btn" data-filter="organization">Organizations</button>
-</nav>
+<div class="toolbar">
+    <div class="toolbar-inner">
+        <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input type="search" id="search" placeholder="Search by name, city, or craft…" autocomplete="off" aria-label="Search makers">
+        </div>
+        <nav class="filter-bar" aria-label="Filter by category">
+            <button class="filter-btn active" data-filter="all" aria-pressed="true"><span class="ico" aria-hidden="true">✦</span>All</button>
+            {% for g in site.data.groups %}
+            <button class="filter-btn" data-filter="{{ g.id }}" data-group="{{ g.id }}" aria-pressed="false"><span class="ico" aria-hidden="true">{{ g.icon }}</span>{{ g.label }}</button>
+            {% endfor %}
+        </nav>
+    </div>
+</div>
 
-<div class="card-grid">
+<h2 class="visually-hidden">Browse maker spaces</h2>
+<p class="result-count" id="result-count" aria-live="polite">Showing all {{ site.data.makers | size }} places</p>
+<div class="card-grid" id="grid">
     {% for space in site.data.makers %}
-    <div class="card" data-category="{{ space.category }}">
-        <span class="card-category">{{ space.category }}</span>
+    {% assign cat = site.data.categories[space.category] %}
+    {% assign group = cat.group | default: "makerspaces" %}
+    {% assign label = cat.label | default: space.category %}
+    {% assign icon = cat.icon | default: "•" %}
+    {% capture search_blob %}{{ space.name }} {{ space.city }} {{ space.description }} {{ label }} {{ space.features | join: " " }}{% endcapture %}
+    <article class="card" data-group="{{ group }}" data-search="{{ search_blob | strip_newlines | downcase | escape }}">
+        <span class="card-badge"><span class="ico" aria-hidden="true">{{ icon }}</span>{{ label }}</span>
         <h3>{{ space.name }}</h3>
-        <p class="card-city">{{ space.city }}</p>
-        <p class="card-description">{{ space.description }}</p>
+        {% if space.city %}<p class="card-city"><span aria-hidden="true">📍</span>{{ space.city }}</p>{% endif %}
+        <p class="card-description">{{ space.description | strip_newlines }}</p>
+        {% if space.features %}
         <ul class="card-features">
-            {% for feature in space.features %}
+            {% for feature in space.features limit: 5 %}
             <li>{{ feature }}</li>
             {% endfor %}
+            {% if space.features.size > 5 %}
+            <li class="more">+{{ space.features.size | minus: 5 }} more</li>
+            {% endif %}
         </ul>
-        <p class="card-access">{{ space.access }}</p>
+        {% endif %}
+        {% if space.access %}
+        <p class="card-access"><span class="key">Access</span><span>{{ space.access }}</span></p>
+        {% endif %}
         <div class="card-links">
-            <a href="{{ space.website }}" target="_blank" rel="noopener">Visit website &rarr;</a>
+            {% if space.website %}
+            <a class="visit" href="{{ space.website }}" target="_blank" rel="noopener">Visit website →</a>
+            {% endif %}
             {% if space.social %}
             <span class="social-links">
-                {% if space.social.facebook %}<a href="{{ space.social.facebook }}" target="_blank" rel="noopener" title="Facebook">FB</a>{% endif %}
-                {% if space.social.instagram %}<a href="{{ space.social.instagram }}" target="_blank" rel="noopener" title="Instagram">IG</a>{% endif %}
-                {% if space.social.youtube %}<a href="{{ space.social.youtube }}" target="_blank" rel="noopener" title="YouTube">YT</a>{% endif %}
-                {% if space.social.twitter %}<a href="{{ space.social.twitter }}" target="_blank" rel="noopener" title="Twitter">TW</a>{% endif %}
-                {% if space.social.linkedin %}<a href="{{ space.social.linkedin }}" target="_blank" rel="noopener" title="LinkedIn">LI</a>{% endif %}
+                {% if space.social.facebook %}<a href="{{ space.social.facebook }}" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook">FB</a>{% endif %}
+                {% if space.social.instagram %}<a href="{{ space.social.instagram }}" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram">IG</a>{% endif %}
+                {% if space.social.youtube %}<a href="{{ space.social.youtube }}" target="_blank" rel="noopener" title="YouTube" aria-label="YouTube">YT</a>{% endif %}
+                {% if space.social.twitter %}<a href="{{ space.social.twitter }}" target="_blank" rel="noopener" title="Twitter" aria-label="Twitter">TW</a>{% endif %}
+                {% if space.social.linkedin %}<a href="{{ space.social.linkedin }}" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">LI</a>{% endif %}
             </span>
             {% endif %}
         </div>
-    </div>
+    </article>
     {% endfor %}
+    <p class="no-results hidden" id="no-results">No makers match your search. Try a different word or category. <span aria-hidden="true">🧭</span></p>
 </div>
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     var buttons = document.querySelectorAll('.filter-btn');
-    var cards = document.querySelectorAll('.card');
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+    var search = document.getElementById('search');
+    var noResults = document.getElementById('no-results');
+    var resultCount = document.getElementById('result-count');
+    var activeFilter = 'all';
+
+    function apply() {
+        var q = search.value.trim().toLowerCase();
+        var shown = 0;
+        cards.forEach(function (card) {
+            var matchGroup = activeFilter === 'all' || card.getAttribute('data-group') === activeFilter;
+            var matchText = q === '' || card.getAttribute('data-search').indexOf(q) !== -1;
+            var visible = matchGroup && matchText;
+            card.style.display = visible ? '' : 'none';
+            if (visible) shown++;
+        });
+        noResults.classList.toggle('hidden', shown !== 0);
+        resultCount.textContent = (shown === cards.length)
+            ? 'Showing all ' + cards.length + ' places'
+            : 'Showing ' + shown + ' of ' + cards.length + ' places';
+    }
 
     buttons.forEach(function (btn) {
         btn.addEventListener('click', function () {
-            buttons.forEach(function (b) { b.classList.remove('active'); });
-            btn.classList.add('active');
-            var filter = btn.getAttribute('data-filter');
-
-            cards.forEach(function (card) {
-                if (filter === 'all' || card.getAttribute('data-category') === filter) {
-                    card.style.display = '';
-                } else {
-                    card.style.display = 'none';
-                }
+            buttons.forEach(function (b) {
+                b.classList.remove('active');
+                b.setAttribute('aria-pressed', 'false');
             });
+            btn.classList.add('active');
+            btn.setAttribute('aria-pressed', 'true');
+            activeFilter = btn.getAttribute('data-filter');
+            apply();
         });
     });
+
+    search.addEventListener('input', apply);
 });
 </script>

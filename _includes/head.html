@@ -1,26 +1,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ site.title }}</title>
+    {% assign page_title = site.title %}{% if page.title %}{% assign page_title = page.title | append: " — " | append: site.title %}{% endif %}
+    {% assign page_description = page.description | default: site.description %}
+    <title>{{ page_title }}</title>
 
     <!-- Favicon -->
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 
     <!-- Primary Meta Tags -->
-    <meta name="title" content="{{ site.title }}">
-    <meta name="description" content="{{ site.description }}">
+    <meta name="title" content="{{ page_title }}">
+    <meta name="description" content="{{ page_description }}">
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="{{ site.url }}/">
-    <meta property="og:title" content="{{ site.title }}">
-    <meta property="og:description" content="{{ site.description }}">
+    <meta property="og:url" content="{{ page.url | absolute_url }}">
+    <meta property="og:title" content="{{ page_title }}">
+    <meta property="og:description" content="{{ page_description }}">
+    <meta property="og:image" content="{{ '/assets/images/og-card.png' | absolute_url }}">
 
     <!-- Twitter -->
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:url" content="{{ site.url }}/">
-    <meta name="twitter:title" content="{{ site.title }}">
-    <meta name="twitter:description" content="{{ site.description }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="{{ page.url | absolute_url }}">
+    <meta name="twitter:title" content="{{ page_title }}">
+    <meta name="twitter:description" content="{{ page_description }}">
+    <meta name="twitter:image" content="{{ '/assets/images/og-card.png' | absolute_url }}">
+
+    <!-- Fonts: Fraunces (display) + Nunito (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="/assets/css/main.css">
 </head>

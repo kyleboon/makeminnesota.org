@@ -1,0 +1,95 @@
+# Maps each granular category slug used in makers.yaml to a display "group"
+# (used by the filter bar and card accent color), a human label, and an icon.
+#
+# Groups are defined in _data/groups.yaml. Keep every category slug that appears
+# in makers.yaml represented here — index.html looks up categories[<slug>].
+
+makerspace:
+  group: makerspaces
+  label: Makerspace
+  icon: "🛠️"
+
+ceramics_studio:
+  group: ceramics
+  label: Ceramics
+  icon: "🏺"
+
+blacksmithing:
+  group: metalfire
+  label: Blacksmithing
+  icon: "🔨"
+
+metalsmithing:
+  group: metalfire
+  label: Metalsmithing
+  icon: "⚒️"
+
+fire_arts:
+  group: metalfire
+  label: Fire Arts
+  icon: "🔥"
+
+glassblowing_studio:
+  group: glass
+  label: Glassblowing
+  icon: "🫧"
+
+glass_arts:
+  group: glass
+  label: Glass Arts
+  icon: "🪟"
+
+fiber_arts:
+  group: fiber
+  label: Fiber Arts
+  icon: "🧶"
+
+cultural_craft:
+  group: fiber
+  label: Cultural Craft
+  icon: "🧵"
+
+diy_craft:
+  group: fiber
+  label: DIY Craft
+  icon: "✂️"
+
+diy_craft_bar:
+  group: fiber
+  label: Craft Bar
+  icon: "🖌️"
+
+woodworking:
+  group: wood
+  label: Woodworking
+  icon: "🪵"
+
+book_arts:
+  group: wood
+  label: Book Arts
+  icon: "📖"
+
+printmaking:
+  group: wood
+  label: Printmaking
+  icon: "🖨️"
+
+photography_darkroom:
+  group: wood
+  label: Photography
+  icon: "📷"
+
+folk_school:
+  group: schools
+  label: Folk School
+  icon: "🏫"
+
+community_arts:
+  group: schools
+  label: Community Arts
+  icon: "🎨"
+
+maker_faire:
+  group: events
+  label: Maker Faire
+  icon: "🎪"

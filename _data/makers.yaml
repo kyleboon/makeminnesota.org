@@ -115,11 +115,6 @@
   website: "https://whitebearlakemakerspace.com"
   access: "Memberships and à la carte classes available"
 
-- name: "Nordeast Makers"
-  category: "makerspace"
-  city: "Minneapolis"
-  description: "See primary listing above."
-
 - name: "Duluth MakerSpace"
   category: "makerspace"
   city: "Duluth"
@@ -995,13 +990,6 @@
   social:
     facebook: "https://www.facebook.com/ArtStartMN"
     instagram: "https://www.instagram.com/artstartmn"
-
-- name: "Minnetonka Center for the Arts"
-  category: "community_arts"
-  city: "Minnetonka"
-  description: "See also Ceramics listing. Multi-discipline community arts center with painting, drawing, ceramics, youth classes, and more."
-  location: "Minnetonka, MN"
-  website: "https://minnetonkaarts.org"
 
 - name: "Tweed Museum of Art — Maker/Communities Space"
   category: "community_arts"

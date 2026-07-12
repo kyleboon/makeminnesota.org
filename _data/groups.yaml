@@ -1,0 +1,36 @@
+# Filter-bar buckets, in display order. Each granular category in
+# _data/categories.yaml points to one of these `id`s. The `id` is also used as
+# a CSS hook: assets/css/main.css defines an accent color per group via
+# [data-group="<id>"]. Keep ids in sync between these three places.
+
+- id: makerspaces
+  label: Makerspaces
+  icon: "🛠️"
+
+- id: ceramics
+  label: Ceramics
+  icon: "🏺"
+
+- id: metalfire
+  label: Metal & Fire
+  icon: "🔥"
+
+- id: glass
+  label: Glass
+  icon: "🫧"
+
+- id: fiber
+  label: Fiber & Craft
+  icon: "🧶"
+
+- id: wood
+  label: Wood & Print
+  icon: "🪵"
+
+- id: schools
+  label: Schools
+  icon: "🏫"
+
+- id: events
+  label: Events
+  icon: "🎪"

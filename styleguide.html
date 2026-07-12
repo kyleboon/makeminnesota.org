@@ -1,0 +1,102 @@
+---
+layout: base
+permalink: /styleguide/
+title: Style guide
+---
+<div class="sg">
+    <h1>North Woods style guide</h1>
+    <p class="lede">The living design system for makeminnesota.org — a cozy, warm, outdoorsy look
+    built on forest, lake, birch, and campfire. All tokens live in
+    <code>assets/css/main.css</code> as CSS custom properties.</p>
+
+    <h2>Core palette</h2>
+    <p>Drawn from a Minnesota north-woods scene: evergreen forest, a blue lake, birch-bark paper,
+    and a campfire glow. <code>--birch</code> is the page, <code>--paper</code> is every card,
+    <code>--forest</code> anchors the hero and footer, and <code>--amber</code> is the accent
+    that pulls the eye.</p>
+    <div class="swatch-grid">
+        <div class="swatch"><div class="chip" style="background:#1c3a2b"></div><div class="meta"><div class="name">Forest</div><div class="hex">#1c3a2b</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#142a20"></div><div class="meta"><div class="name">Forest deep</div><div class="hex">#142a20</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#2f5d43"></div><div class="meta"><div class="name">Pine</div><div class="hex">#2f5d43</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#34708f"></div><div class="meta"><div class="name">Lake</div><div class="hex">#34708f</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#dd8a3a"></div><div class="meta"><div class="name">Amber</div><div class="hex">#dd8a3a</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#c05f3c"></div><div class="meta"><div class="name">Clay</div><div class="hex">#c05f3c</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#f6efe1"></div><div class="meta"><div class="name">Birch</div><div class="hex">#f6efe1</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#fffdf6"></div><div class="meta"><div class="name">Paper</div><div class="hex">#fffdf6</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#33291e"></div><div class="meta"><div class="name">Bark (text)</div><div class="hex">#33291e</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#6f6152"></div><div class="meta"><div class="name">Bark soft</div><div class="hex">#6f6152</div></div></div>
+    </div>
+
+    <h2>Category accents</h2>
+    <p>Each filter group carries one accent color, exposed as <code>--accent</code> via
+    <code>[data-group]</code>. Cards borrow it for their top border and badge; filter pills
+    borrow it for hover and active states. Add a category in <code>_data/categories.yaml</code>,
+    a bucket in <code>_data/groups.yaml</code>, and a matching <code>--g-*</code> color here.</p>
+    <div class="swatch-grid">
+        {% for g in site.data.groups %}
+        <div class="swatch" data-group="{{ g.id }}">
+            <div class="chip" style="background:var(--accent)"></div>
+            <div class="meta">
+                <div class="name">{{ g.icon }} {{ g.label }}</div>
+                <div class="hex">--g-{{ g.id }}</div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <h2>Typography</h2>
+    <p>Headings use <code>Fraunces</code>, a soft, organic display serif. Body copy uses
+    <code>Nunito</code>, a rounded, friendly sans. Together they read warm and hand-made
+    rather than corporate.</p>
+    <div class="type-row">
+        <div class="label">Display / Fraunces 600</div>
+        <div style="font-family:var(--font-display);font-size:2.6rem;color:var(--forest);line-height:1.1;">Build something real</div>
+    </div>
+    <div class="type-row">
+        <div class="label">Heading / Fraunces 600</div>
+        <div style="font-family:var(--font-display);font-size:1.5rem;color:var(--forest);">Northern Clay Center</div>
+    </div>
+    <div class="type-row">
+        <div class="label">Body / Nunito 400</div>
+        <div style="font-family:var(--font-body);font-size:1rem;max-width:34rem;">A cooperative studio for potters and sculptors, with classes for every level and open-studio access for members. The kind of place you leave with clay under your nails.</div>
+    </div>
+
+    <h2>Components</h2>
+
+    <h3>Filter pill</h3>
+    <div class="filter-bar" style="justify-content:flex-start;">
+        <button class="filter-btn active" data-group="ceramics"><span class="ico">🏺</span>Ceramics</button>
+        <button class="filter-btn" data-group="metalfire"><span class="ico">🔥</span>Metal &amp; Fire</button>
+        <button class="filter-btn" data-group="glass"><span class="ico">🫧</span>Glass</button>
+    </div>
+
+    <h3>Card</h3>
+    <div style="max-width:340px;margin-top:1rem;">
+        <article class="card" data-group="ceramics">
+            <span class="card-badge"><span class="ico">🏺</span>Ceramics</span>
+            <h3>Northern Clay Center</h3>
+            <p class="card-city">📍 Minneapolis</p>
+            <p class="card-description">A cooperative studio for potters and sculptors, with classes for every level and open-studio access for members.</p>
+            <ul class="card-features">
+                <li>Wheel throwing</li><li>Gas &amp; electric kilns</li><li>Glaze lab</li>
+                <li class="more">+2 more</li>
+            </ul>
+            <p class="card-access"><span class="key">Access</span><span>Class fees; member studio time available</span></p>
+            <div class="card-links">
+                <a class="visit" href="#">Visit website →</a>
+                <span class="social-links"><a href="#">IG</a><a href="#">FB</a></span>
+            </div>
+        </article>
+    </div>
+
+    <h2>Principles</h2>
+    <p>
+        <strong>Warm over stark.</strong> Cream paper, rounded corners, soft shadows — nothing
+        pure-white or hard-edged.<br>
+        <strong>Color codes the craft.</strong> A glance at a card's accent tells you what kind of
+        making happens there.<br>
+        <strong>Data-driven.</strong> Content changes happen in <code>_data/makers.yaml</code>;
+        categories and buckets in <code>_data/categories.yaml</code> and
+        <code>_data/groups.yaml</code>. No HTML edits needed to add a space.
+    </p>
+</div>

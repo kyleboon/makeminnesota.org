@@ -9,5 +9,5 @@
   <path d="M18 32 L29 30 L31 32 L29 34 Z" fill="white"/>
   <path d="M46 32 L35 30 L33 32 L35 34 Z" fill="white"/>
   <!-- Center dot -->
-  <circle cx="32" cy="32" r="3" fill="#4B9CD3"/>
+  <circle cx="32" cy="32" r="3" fill="#dd8a3a"/>
 </svg>
