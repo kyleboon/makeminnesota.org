@@ -459,20 +459,20 @@ a:focus-visible {
     gap: 0.75rem;
     padding-top: 0.4rem;
 }
-.card-links .visit {
+.card-links .visit, .space-links .visit {
     font-weight: 800;
     color: var(--accent-ink);
 }
-.card-links .visit:hover { text-decoration: none; opacity: 0.8; }
+.card-links .visit:hover, .space-links .visit:hover { text-decoration: none; opacity: 0.8; }
 
-.card-links .social-links {
+.card-links .social-links, .space-links .social-links {
     display: flex;
     gap: 0.35rem;
     align-items: center;
     /* keeps icons right-aligned when a card has no website link */
     margin-left: auto;
 }
-.card-links .social-links a {
+.card-links .social-links a, .space-links .social-links a {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -485,12 +485,124 @@ a:focus-visible {
     font-size: 0.66rem;
     font-weight: 800;
 }
-.card-links .social-links a:hover {
+.card-links .social-links a:hover, .space-links .social-links a:hover {
     background: var(--forest);
     color: #fff;
     border-color: var(--forest);
     text-decoration: none;
 }
+
+/* =============================================================
+   Space detail pages (/spaces/<slug>/)
+   ============================================================= */
+.space-hero {
+    /* same dusk-glow treatment as the homepage hero, shorter */
+    background:
+        linear-gradient(180deg, rgba(221, 138, 58, 0) 60%, rgba(221, 138, 58, 0.10) 82%, rgba(221, 138, 58, 0.26) 100%),
+        radial-gradient(120% 90% at 50% -20%, #2b543c 0%, var(--forest) 55%, var(--forest-deep) 100%);
+    color: var(--birch);
+    text-align: center;
+    padding: 3rem 1.5rem 3.5rem;
+}
+.space-hero h1 {
+    color: var(--birch);
+    font-size: clamp(1.9rem, 5vw, 2.8rem);
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+.space-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(255, 253, 246, 0.12);
+    border: 1px solid rgba(255, 253, 246, 0.22);
+    color: var(--birch);
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.28rem 0.7rem;
+    border-radius: 999px;
+    margin-bottom: 1rem;
+}
+.space-badge .ico { font-size: 0.95rem; }
+.space-city {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-weight: 700;
+    color: rgba(246, 239, 225, 0.85);
+}
+
+.space-body {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+}
+.space-description {
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+.space-section { margin-top: 2rem; }
+.space-section h2 {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent-ink);
+    margin-bottom: 0.6rem;
+}
+.space-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+}
+.space-features li {
+    background: var(--paper);
+    color: var(--bark);
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: 1px solid var(--line);
+}
+.space-access {
+    background: color-mix(in srgb, var(--amber) 14%, var(--paper));
+    border-radius: var(--radius-sm);
+    padding: 0.7rem 0.9rem;
+    color: var(--forest);
+}
+.space-location { margin-bottom: 0.4rem; }
+.space-map-link {
+    font-weight: 800;
+    color: var(--accent-ink);
+}
+.space-map-link:hover { text-decoration: none; opacity: 0.8; }
+
+.space-links {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 2rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--line);
+}
+
+.space-related-list {
+    list-style: none;
+    display: grid;
+    gap: 0.5rem;
+}
+.space-related-list a { font-weight: 700; }
+.space-related-city {
+    color: var(--bark-soft);
+    font-size: 0.85rem;
+    margin-left: 0.5rem;
+}
+.space-back { margin-top: 2.5rem; }
+.space-back a { font-weight: 800; }
 
 /* =============================================================
    404 page
