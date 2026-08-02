@@ -393,6 +393,12 @@ a:focus-visible {
     font-weight: 600;
     margin-bottom: 0.2rem;
 }
+.card h3 a { color: inherit; }
+.card h3 a:hover,
+.card h3 a:focus-visible {
+    text-decoration: underline;
+    text-decoration-color: var(--accent-ink);
+}
 
 .card-city {
     display: flex;

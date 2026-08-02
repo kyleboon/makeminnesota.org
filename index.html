@@ -34,7 +34,7 @@ layout: base
     {% capture search_blob %}{{ space.name }} {{ space.city }} {{ space.description }} {{ label }} {{ space.features | join: " " }}{% endcapture %}
     <article class="card" data-group="{{ group }}" data-search="{{ search_blob | strip_newlines | downcase | escape }}">
         <span class="card-badge"><span class="ico" aria-hidden="true">{{ icon }}</span>{{ label }}</span>
-        <h3>{{ space.name }}</h3>
+        <h3><a href="/spaces/{{ space.name | slugify }}/">{{ space.name }}</a></h3>
         {% if space.city %}<p class="card-city"><span aria-hidden="true">📍</span>{{ space.city }}</p>{% endif %}
         <p class="card-description">{{ space.description | strip_newlines }}</p>
         {% if space.features %}
