@@ -1,0 +1,78 @@
+---
+layout: base
+---
+{% assign space = page.space %}
+{% assign cat = site.data.categories[space.category] %}
+{% assign group = cat.group | default: "makerspaces" %}
+{% assign label = cat.label | default: space.category %}
+{% assign icon = cat.icon | default: "•" %}
+<article data-group="{{ group }}">
+    <header class="space-hero">
+        <span class="space-badge"><span class="ico" aria-hidden="true">{{ icon }}</span>{{ label }}</span>
+        <h1>{{ space.name }}</h1>
+        {% if space.city %}<p class="space-city"><span aria-hidden="true">📍</span>{{ space.city }}</p>{% endif %}
+    </header>
+    <div class="space-body">
+        <p class="space-description">{{ space.description | strip_newlines | strip }}</p>
+
+        {% if space.features %}
+        <section class="space-section">
+            <h2>What you'll find</h2>
+            <ul class="space-features">
+                {% for feature in space.features %}
+                <li>{{ feature }}</li>
+                {% endfor %}
+            </ul>
+        </section>
+        {% endif %}
+
+        {% if space.access %}
+        <section class="space-section">
+            <h2>Access</h2>
+            <p class="space-access">{{ space.access }}</p>
+        </section>
+        {% endif %}
+
+        {% if space.location %}
+        <section class="space-section">
+            <h2>Location</h2>
+            {% capture maps_query %}{{ space.location }}, {{ space.city }}, MN{% endcapture %}
+            <p class="space-location">{{ space.location }}</p>
+            <a class="space-map-link" href="https://www.google.com/maps/search/?api=1&query={{ maps_query | cgi_escape }}" target="_blank" rel="noopener">Open in Google Maps →</a>
+        </section>
+        {% endif %}
+
+        {% if space.website or space.social %}
+        <div class="space-links">
+            {% if space.website %}
+            <a class="visit" href="{{ space.website }}" target="_blank" rel="noopener">Visit website →</a>
+            {% endif %}
+            {% if space.social %}
+            <span class="social-links">
+                {% if space.social.facebook %}<a href="{{ space.social.facebook }}" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook">FB</a>{% endif %}
+                {% if space.social.instagram %}<a href="{{ space.social.instagram }}" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram">IG</a>{% endif %}
+                {% if space.social.youtube %}<a href="{{ space.social.youtube }}" target="_blank" rel="noopener" title="YouTube" aria-label="YouTube">YT</a>{% endif %}
+                {% if space.social.twitter %}<a href="{{ space.social.twitter }}" target="_blank" rel="noopener" title="Twitter" aria-label="Twitter">TW</a>{% endif %}
+                {% if space.social.linkedin %}<a href="{{ space.social.linkedin }}" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">LI</a>{% endif %}
+            </span>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        {% assign same_cat = site.data.makers | where: "category", space.category %}
+        {% assign related = "" | split: "" %}
+        {% for other in same_cat %}{% if other.name != space.name %}{% assign related = related | push: other %}{% endif %}{% endfor %}
+        {% if related.size > 0 %}
+        <section class="space-section space-related">
+            <h2>More in {{ label }}</h2>
+            <ul class="space-related-list">
+                {% for other in related limit: 4 %}
+                <li><a href="/spaces/{{ other.name | slugify }}/">{{ other.name }}</a>{% if other.city %}<span class="space-related-city">{{ other.city }}</span>{% endif %}</li>
+                {% endfor %}
+            </ul>
+        </section>
+        {% endif %}
+
+        <p class="space-back"><a href="/">← Back to the directory</a></p>
+    </div>
+</article>
