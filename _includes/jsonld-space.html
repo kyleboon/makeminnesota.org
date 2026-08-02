@@ -1,0 +1,20 @@
+{% assign space = page.space %}
+{% assign same_as = "" | split: "" %}
+{% if space.website %}{% assign same_as = same_as | push: space.website %}{% endif %}
+{% if space.social %}{% for pair in space.social %}{% assign same_as = same_as | push: pair[1] %}{% endfor %}{% endif %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": {{ space.name | jsonify }},
+  "description": {{ space.description | strip_newlines | strip | jsonify }},
+  "url": {{ page.url | absolute_url | jsonify }},
+  "address": {
+    "@type": "PostalAddress",
+    {% if space.location %}"streetAddress": {{ space.location | jsonify }},{% endif %}
+    "addressLocality": {{ space.city | jsonify }},
+    "addressRegion": "MN"
+  }{% if same_as.size > 0 %},
+  "sameAs": {{ same_as | jsonify }}{% endif %}
+}
+</script>

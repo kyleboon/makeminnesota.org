@@ -110,3 +110,19 @@ document.addEventListener('DOMContentLoaded', function () {
     search.addEventListener('input', apply);
 });
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "itemListElement": [
+    {% for space in site.data.makers %}
+    {
+      "@type": "ListItem",
+      "position": {{ forloop.index }},
+      "name": {{ space.name | jsonify }},
+      "url": {{ space.name | slugify | prepend: "/spaces/" | append: "/" | absolute_url | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+}
+</script>
