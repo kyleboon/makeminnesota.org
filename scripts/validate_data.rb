@@ -1,8 +1,10 @@
 #!/usr/bin/env ruby
 # Validates _data/*.yaml so bad entries fail CI instead of silently
-# rendering broken cards. Run from the repo root: ruby scripts/validate_data.rb
+# rendering broken cards or overwriting detail pages.
+# Run from the repo root: bundle exec ruby scripts/validate_data.rb
 
 require "yaml"
+require "jekyll" # for Jekyll::Utils.slugify — must match what the build uses
 
 errors = []
 
@@ -40,6 +42,22 @@ end
 
 seen_names.select { |_, count| count > 1 }.each do |name, count|
   errors << "makers.yaml: '#{name}' appears #{count} times — remove the duplicate"
+end
+
+# Each maker becomes a page at /spaces/<slug>/ (see _plugins/data_page_generator.rb).
+# Colliding slugs would make one page silently overwrite the other.
+seen_slugs = Hash.new { |h, k| h[k] = [] }
+makers.each do |m|
+  next unless m["name"]
+  slug = Jekyll::Utils.slugify(m["name"])
+  if slug.nil? || slug.empty?
+    errors << "makers.yaml: '#{m["name"]}' produces an empty URL slug"
+  else
+    seen_slugs[slug] << m["name"]
+  end
+end
+seen_slugs.select { |_, names| names.size > 1 }.each do |slug, names|
+  errors << "makers.yaml: #{names.map { |n| "'#{n}'" }.join(" and ")} both slugify to '#{slug}' — rename one"
 end
 
 if errors.empty?
