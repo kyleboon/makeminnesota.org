@@ -33,27 +33,6 @@
     facebook: "https://www.facebook.com/tcmaker"
     instagram: "https://www.instagram.com/tcmaker"
 
-- name: "Nordeast Makers"
-  category: "makerspace"
-  city: "Minneapolis"
-  description: >
-    A 24/7 member-access makerspace in NE Minneapolis focused on digital fabrication
-    and manufacturing. Offers an ultra-precise liquid-cooled laser cutter, large-format
-    CNC router, CNC mill, multiple high-resolution 3D printers, and a full woodworking shop.
-  features:
-    - "50\"×102\" CNC router"
-    - "Liquid-cooled laser cutter and etcher"
-    - "CNC mill (aluminum-capable)"
-    - "Multiple high-resolution 3D printers"
-    - "Full woodworking shop"
-    - "24/7 member access"
-    - "Electronics lab"
-  location: "451 Taft St NE, Suite 14, Minneapolis, MN 55413"
-  website: "https://nordeastmakers.com"
-  access: "Monthly membership required; see website for tiers"
-  social:
-    facebook: "https://www.facebook.com/nordeastmakersLLC"
-
 - name: "MPLS MAKE"
   category: "makerspace"
   city: "Minneapolis"
@@ -93,7 +72,6 @@
     - "Multiple membership tiers"
     - "Classes and workshops"
   location: "Brainerd, MN"
-  website: "https://mnmakerspace.com"
   access: "$25/day drop-in (after orientation); monthly memberships available"
 
 - name: "White Bear Makerspace"
@@ -112,7 +90,7 @@
     - "Electronics projects"
     - "Open shop time for members"
   location: "White Bear Lake, MN"
-  website: "https://whitebearlakemakerspace.com"
+  website: "https://whitebearmakerspace.com"
   access: "Memberships and à la carte classes available"
 
 - name: "Duluth MakerSpace"
@@ -149,47 +127,19 @@
   website: "https://mankatomakerspace.org"
   access: "Membership based"
 
-- name: "Cannon Valley Makerspace"
+- name: "Cannon Valley Makers"
   category: "makerspace"
   city: "Dundas"
   description: >
     A community makerspace in Dundas (near Northfield), serving the Cannon Valley area
-    with shared tools and maker community resources.
+    with shared tools and maker community resources. Formerly Cannon Valley Makerspace.
   features:
     - "Shared tools and fabrication equipment"
     - "Community workspace"
     - "Electronics and digital fabrication"
   location: "Dundas, MN"
-  website: "https://cannonvalleymakerspace.org"
+  website: "https://cannonvalleymakers.org"
   access: "Membership based"
-
-- name: "The Makery"
-  category: "makerspace"
-  city: "Saint Paul"
-  description: >
-    A community-oriented makerspace in Saint Paul offering shared tools, workspace, and
-    a welcoming environment for makers of all backgrounds.
-  features:
-    - "Shared tools and workspace"
-    - "Community events"
-    - "Classes and workshops"
-  location: "Saint Paul, MN"
-  website: "https://themakery.org"
-  access: "Membership based"
-
-- name: "Schemespace Community Makerspace"
-  category: "makerspace"
-  city: "Minneapolis"
-  description: >
-    A community makerspace and tutoring center in Minneapolis offering access to maker tools
-    alongside educational support.
-  features:
-    - "Maker tools and workspace"
-    - "Tutoring services"
-    - "Community classes"
-  location: "Minneapolis, MN"
-  website: "https://schemespace.org"
-  access: "Membership and class-based access"
 
 - name: "Leonardo's Basement"
   category: "makerspace"
@@ -206,26 +156,8 @@
     - "Youth and family programs"
     - "Summer camps"
   location: "Minneapolis, MN"
-  website: "https://leonardsbasement.org"
+  website: "https://leonardosbasement.org"
   access: "Class-based and membership options"
-
-- name: "Raspberry Island Folk School"
-  category: "makerspace"
-  city: "McGregor"
-  description: >
-    A folk school on an island on Big Sandy Lake, about 2.25 hours north of the Twin Cities
-    and 1 hour west of Duluth. Offers summertime blacksmithing, pottery, and traditional
-    craft workshops taught by invited instructors. Featured on Lakeland PBS.
-  features:
-    - "Blacksmithing classes (beginner through advanced)"
-    - "Pottery"
-    - "Damascus knife making"
-    - "Frontier blacksmithing"
-    - "Traditional folk arts"
-    - "Outdoor island setting"
-  location: "Big Sandy Lake, McGregor, MN"
-  website: "https://raspberryislandfolkschool.blogspot.com"
-  access: "Per-class pricing; summer season only"
 
 # ─────────────────────────────────────────────
 # FIRE ARTS, METALSMITHING & BLACKSMITHING
@@ -271,7 +203,7 @@
     - "Member meetings and community"
     - "Online forum and resources"
   location: "Twin Cities Metro, MN"
-  website: "https://guildofmetalsmiths.org"
+  website: "https://www.metalsmith.org"
   access: "Membership and class-based fees"
 
 - name: "Tunnel Mill Blacksmith Shop"
@@ -289,7 +221,7 @@
     - "Guest instructor series year-round"
     - "Historic mill setting"
   location: "4505 Hwy. 63 North, Rochester, MN 55906"
-  website: "https://tunnelmill.com"
+  website: "https://tunnelmillcrafts.com"
   access: "Per-class fees; see website for schedule"
 
 - name: "Duluth Forging Community"
@@ -303,6 +235,7 @@
     - "Blacksmithing instruction"
     - "Community smithing sessions"
   location: "1325 London Rd., Duluth, MN 55805"
+  website: "https://www.fcduluth.org"
   access: "Community-based; contact for current schedule"
 
 - name: "Ken's Custom Iron"
@@ -318,6 +251,7 @@
     - "Forged take-home item"
     - "Winter class schedule"
   location: "37634 County Road 9, Avon, MN 56310"
+  website: "https://www.kensiron.com"
   access: "Per-class; winter season only; contact for schedule"
 
 - name: "NorthStar Forge"
@@ -427,7 +361,7 @@
   category: "ceramics_studio"
   city: "Minneapolis"
   description: >
-    A community-focused pottery studio and gallery on Minnehaha Avenue. Hosts classes,
+    A community-focused pottery studio and gallery on Harriet Avenue. Hosts classes,
     workshops, residencies, and community gatherings. Prioritizes uplifting Black, brown,
     queer, disabled, and neurodivergent creatives. Offers 1-hour and 2-hour clay dates,
     handbuilding classes, wheel throwing, and a monthly First Friday event.
@@ -439,7 +373,7 @@
     - "First Friday community events"
     - "Gallery exhibitions"
     - "Scholarship fund"
-  location: "Minnehaha Ave, Minneapolis, MN"
+  location: "Harriet Ave, Minneapolis, MN"
   website: "https://www.mudlukpottery.com"
   access: "Clay dates from $85; class pricing varies"
   social:
@@ -565,7 +499,7 @@
 
 - name: "Caufield Clay Works"
   category: "ceramics_studio"
-  city: "Minneapolis"
+  city: "Saint Paul"
   description: >
     A studio on University Avenue run by Kevin Caufield for over 40 years, combining
     passion for pottery with teaching. Offers classic wheel-throwing and handbuilding
@@ -575,7 +509,8 @@
     - "Handbuilding classes"
     - "Wine and Clay (2-hour social class)"
     - "Private and 1-on-1 lessons"
-  location: "University Ave, Minneapolis, MN"
+  location: "University Ave, Saint Paul, MN"
+  website: "https://www.caufieldclayworks.com"
   access: "Per-class pricing; Wine and Clay frequently on Groupon"
 
 - name: "Eagan Art House"
@@ -592,7 +527,7 @@
     - "Private corporate and family group sessions"
     - "Youth programming"
   location: "Eagan, MN"
-  website: "https://www.cityofeagan.com/art-house"
+  website: "https://www.cityofeagan.com/eagan-art-house"
   access: "City of Eagan Parks & Rec pricing"
 
 # ─────────────────────────────────────────────
@@ -682,7 +617,7 @@
     - "Small sculpture"
     - "Community Education district partnerships"
   location: "Minneapolis, MN"
-  website: "https://mnlegit.com"
+  website: "https://stonearchstudio.com"
   access: "Per-class fees; community ed options available"
 
 - name: "Alchemy Arts"
@@ -714,6 +649,7 @@
     - "Glass bead making"
     - "Various glass techniques"
   location: "Minneapolis, MN"
+  website: "https://www.potekglass.com"
   access: "Per-class pricing"
 
 # ─────────────────────────────────────────────
@@ -756,7 +692,7 @@
     - "Member community and mentorship"
     - "Membership-based access"
   location: "Edina, MN"
-  website: "https://edinacommunity woodshop.org"
+  website: "https://edina.ce.eleyo.com/search/woodshop"
   access: "Membership based"
 
 - name: "Minnesota Woodworkers Guild"
@@ -919,6 +855,7 @@
     - "Candle making"
     - "Various trending craft formats"
   location: "Minneapolis, MN"
+  website: "https://simplycreativemn.com"
   access: "Per-class pricing"
 
 - name: "Ingebretsen's Nordic Marketplace"
@@ -1118,7 +1055,7 @@
     - "Traditional crafts"
     - "Weekly community craft gatherings"
   location: "Ely, MN"
-  website: "https://elyfolkschool.com"
+  website: "https://www.elyfolkschool.org"
   access: "Per-class fees"
   social:
     facebook: "https://www.facebook.com/elyfolkschool"
@@ -1163,6 +1100,7 @@
     - "One-on-one instruction"
     - "Beginner and advanced blacksmithing"
     - "Forged take-home item per class"
+  website: "http://www.vanmadronemetalworks.com"
   access: "Per-class; contact for schedule"
 
 - name: "The Workshop MPLS"
@@ -1183,6 +1121,7 @@
     - "Youth and teen classes"
     - "Queer and accessible studio environment"
   location: "Minnehaha Ave, Minneapolis, MN"
+  website: "https://the-workshop-mpls.square.site"
   access: "Per-class; Pop Ins available as drop-in"
 
 - name: "Dame Errant"
@@ -1198,23 +1137,10 @@
     - "Guided themed workshops"
     - "Self-care focused environment"
   location: "Minneapolis, MN"
+  website: "https://www.dameerrant.com"
   access: "Per-class pricing"
   social:
     instagram: "https://www.instagram.com/dameerrant"
-
-- name: "Schemespace Community Makerspace & Tutoring"
-  category: "makerspace"
-  city: "Minneapolis"
-  description: >
-    A community makerspace and tutoring center in Minneapolis combining maker access
-    with educational support programming.
-  features:
-    - "Maker tools and digital fabrication"
-    - "Tutoring services"
-    - "Community classes and workshops"
-    - "Youth programming"
-  location: "Minneapolis, MN"
-  access: "Membership and per-class options"
 
 - name: "Banana Leaf Collective"
   category: "community_arts"
