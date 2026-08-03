@@ -27,6 +27,7 @@
     --g-glass:       #3f978f; /* teal          */
     --g-fiber:       #a1596f; /* berry         */
     --g-wood:        #97713f; /* bark gold     */
+    --g-print:       #71618f; /* ink violet    */
     --g-schools:     #3c7a54; /* pine          */
     --g-events:      #cf5533; /* sunset        */
 
@@ -54,6 +55,7 @@
 [data-group="glass"]       { --accent: var(--g-glass); }
 [data-group="fiber"]       { --accent: var(--g-fiber); }
 [data-group="wood"]        { --accent: var(--g-wood); }
+[data-group="print"]       { --accent: var(--g-print); }
 [data-group="schools"]     { --accent: var(--g-schools); }
 [data-group="events"]      { --accent: var(--g-events); }
 

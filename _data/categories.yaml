@@ -65,17 +65,17 @@ woodworking:
   icon: "🪵"
 
 book_arts:
-  group: wood
+  group: print
   label: Book Arts
   icon: "📖"
 
 printmaking:
-  group: wood
+  group: print
   label: Printmaking
   icon: "🖨️"
 
 photography_darkroom:
-  group: wood
+  group: print
   label: Photography
   icon: "📷"
 

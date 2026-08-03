@@ -24,8 +24,12 @@
   icon: "🧶"
 
 - id: wood
-  label: Wood & Print
+  label: Wood
   icon: "🪵"
+
+- id: print
+  label: Print & Photo
+  icon: "🖨️"
 
 - id: schools
   label: Schools
