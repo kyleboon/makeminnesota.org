@@ -142,7 +142,7 @@
   access: "Membership based"
 
 - name: "Leonardo's Basement"
-  category: "makerspace"
+  category: "youth_education"
   city: "Minneapolis"
   description: >
     An innovative educational makerspace for children, adults, and families in Minneapolis.
@@ -1141,19 +1141,6 @@
   access: "Per-class pricing"
   social:
     instagram: "https://www.instagram.com/dameerrant"
-
-- name: "Banana Leaf Collective"
-  category: "community_arts"
-  city: "Minneapolis"
-  description: >
-    A community arts and cultural space in Minneapolis offering art classes and creative
-    workshops with a focus on cultural community.
-  features:
-    - "Art classes"
-    - "Cultural workshops"
-    - "Community events"
-  location: "Minneapolis, MN"
-  access: "Per-class and event-based"
 
 - name: "MCAD Printshop (Continuing Education)"
   category: "printmaking"

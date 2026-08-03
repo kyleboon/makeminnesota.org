@@ -84,6 +84,11 @@ folk_school:
   label: Folk School
   icon: "🏫"
 
+youth_education:
+  group: schools
+  label: Youth Education
+  icon: "🎓"
+
 community_arts:
   group: schools
   label: Community Arts
